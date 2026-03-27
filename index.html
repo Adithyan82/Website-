@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adithyan | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: white;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    nav h2 {
+      color: #38bdf8;
+    }
+
+    .hero {
+      margin-top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero img {
+      width: 180px;
+      border-radius: 50%;
+      border: 5px solid #38bdf8;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 600;
+    }
+
+    .hero span {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      max-width: 500px;
+      opacity: 0.8;
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 12px 30px;
+      background: #38bdf8;
+      color: black;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .skills {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      padding: 15px 25px;
+      background: #1e293b;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: #334155;
+    }
+
+    /* Contact Section */
+    .contact {
+      margin-top: 60px;
+      max-width: 600px;
+      width: 100%;
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .contact h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .contact label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+      background: #334155;
+      color: white;
+    }
+
+    .contact button {
+      width: 100%;
+      padding: 12px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin: 40px 0 20px;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>Adithyan</h2>
+  </nav>
+
+  <div class="hero">
+    <img src="image.jpg" alt="Adithyan">
+    <h1>Hello, I'm <span>Adithyan</span></h1>
+    <p>
+      Student and aspiring developer passionate about programming,
+      technology and building modern web applications.
+    </p>
+    <a href="mailto:25dtsa05@kristujayanthi.com" class="btn">Contact Me</a>
+
+    <div class="skills">
+      <div class="card">C Programming</div>
+      <div class="card">HTML</div>
+      <div class="card">CSS3</div>
+      <div class="card">JavaScript</div>
+    </div>
+  </div>
+
+  <!-- Extended Contact Section -->
+  <div class="contact">
+    <h2>Send me a message</h2>
+    <form id="contactForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <footer>
+    © 2026 Adithyan
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Hook form to backend
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      await sendMessage(name, email, message);
+
+      // Reset form
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+</body>
+
+</html>
